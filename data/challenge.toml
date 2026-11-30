@@ -1,0 +1,133 @@
+# Iraq Investment Challenge: settings
+#
+# Everything in this file is a PROPOSAL for the organisers to edit.
+# Change a value, run `python -m iic build`, and the leaderboard, the scoring
+# and the rules shown on the site all follow.
+
+[challenge]
+name = "Iraq Investment Challenge"
+name_ar = "تحدي الاستثمار العراقي"
+
+# "proposal" shows a notice that the format is a draft.
+# Switch to "running" once the challenge is approved and has started,
+# and to "finished" after the final week.
+status = "proposal"
+
+# true while data/ holds the invented sample teams. The site then carries a
+# "Sample data" notice on every view. Set to false only when the CSV files
+# hold real readings.
+sample_data = true
+
+start_date = 2027-02-05      # the day accounts open; week 1 is valued 7 days later
+dates_confirmed = false      # false shows "dates to be confirmed" on the site
+weeks = 10
+# Optional: list the weekly valuation dates yourself (for example to skip a holiday).
+# valuation_dates = [2027-02-12, 2027-02-19]
+
+team_size = 2
+starting_cash = 100000
+currency = "USD"
+platform = "Investopedia Simulator"
+show_members = false         # keep student names off the public page unless the schools agree
+
+[[schools]]
+id = "A"
+name = "School A"
+name_ar = "المدرسة أ"
+city = "Baghdad"
+city_ar = "بغداد"
+
+[[schools]]
+id = "B"
+name = "School B"
+name_ar = "المدرسة ب"
+city = "Erbil"
+city_ar = "أربيل"
+
+[[schools]]
+id = "C"
+name = "School C"
+name_ar = "المدرسة ج"
+city = "Sulaymaniyah"
+city_ar = "السليمانية"
+
+[scoring]
+risk_free_rate = 0.04        # yearly rate a safe deposit would pay; used by the Sharpe ratio
+min_weeks_for_sharpe = 4     # before this many weeks, risk-adjusted performance is not scored
+
+[scoring.weights]            # must add up to 1
+risk_adjusted = 0.40
+total_return = 0.30
+thesis = 0.30
+
+[thesis]
+# "percentile": thesis scores are ranked within the field, like the other two parts.
+# "rubric": the judges' average (0-100) is used as it is.
+scale = "percentile"
+min_score = 1
+max_score = 5
+judge_spread_alert = 25      # flag a thesis when judges differ by more than this many points
+
+[[thesis.criteria]]
+key = "clarity"
+label = "Clarity of the thesis"
+label_ar = "وضوح الأطروحة"
+weight = 1
+
+[[thesis.criteria]]
+key = "evidence"
+label = "Evidence and research"
+label_ar = "الأدلة والبحث"
+weight = 1
+
+[[thesis.criteria]]
+key = "risk"
+label = "Awareness of risk"
+label_ar = "الوعي بالمخاطر"
+weight = 1
+
+[[thesis.criteria]]
+key = "reflection"
+label = "Reflection on results"
+label_ar = "مراجعة النتائج"
+weight = 1
+
+[rules]
+grace_weeks = 1              # rules are not checked in the first week, while portfolios are built
+max_position_weight = 25.0   # percent of the portfolio in a single stock
+drift_allowance = 2.0        # a position may drift this far above the cap as prices move
+min_holdings = 5             # different stocks held; set to 0 to switch the rule off
+max_cash_weight = 50.0       # percent held as cash...
+max_cash_weeks = 2           # ...for more than this many weeks in a row
+weights_tolerance = 1.0      # holdings may add up to 100% give or take this much
+
+[penalties]                  # points taken off the composite score (which runs 0-100)
+position_cap = 2.0           # per week in breach
+min_holdings = 2.0           # per week in breach
+idle_cash = 1.0              # per week beyond the allowance
+missing_week = 1.0           # per missed weekly reading; set to 0 if the organisers record the values themselves
+max_total = 15.0             # a team never loses more than this
+
+[site]
+repo_url = "https://github.com/fahedalhanawi2-wq/iraq-investment-challenge"
+author = "Fahed Alhanawi"
+author_ar = "فهد الحناوي"
+author_url = "https://github.com/fahedalhanawi2-wq"
+worked_example = { steady = "T01", volatile = "T02" }
+
+# Rules that cannot be checked from weekly snapshots. The organisers enforce them.
+[[site.house_rules]]
+en = "Both team members attend the same school."
+ar = "عضوا الفريق من المدرسة نفسها."
+
+[[site.house_rules]]
+en = "Accounts are issued by the organisers, one per team. No second accounts."
+ar = "يصدر المنظّمون حساباً واحداً لكل فريق، ولا يُسمح بحسابات إضافية."
+
+[[site.house_rules]]
+en = "Stocks and funds only: no borrowing on margin, no short selling, no options."
+ar = "الأسهم والصناديق فقط: لا اقتراض بالهامش، ولا بيع على المكشوف، ولا عقود خيارات."
+
+[[site.house_rules]]
+en = "The written thesis is the team's own work and is handed in before the final week."
+ar = "الأطروحة المكتوبة من عمل الفريق نفسه، وتُسلَّم قبل الأسبوع الأخير."
