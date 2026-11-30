@@ -1,0 +1,1381 @@
+{
+  "challenge": {
+    "name": "Iraq Investment Challenge",
+    "name_ar": "تحدي الاستثمار العراقي",
+    "status": "proposal",
+    "sample_data": true,
+    "dates_confirmed": false,
+    "start_date": "2027-02-05",
+    "valuation_dates": [
+      "2027-02-12",
+      "2027-02-19",
+      "2027-02-26",
+      "2027-03-05",
+      "2027-03-12",
+      "2027-03-19",
+      "2027-03-26",
+      "2027-04-02",
+      "2027-04-09",
+      "2027-04-16"
+    ],
+    "weeks": 10,
+    "weeks_done": 10,
+    "team_size": 2,
+    "starting_cash": 100000.0,
+    "currency": "USD",
+    "platform": "Investopedia Simulator"
+  },
+  "schools": [
+    {
+      "id": "A",
+      "name": "School A",
+      "name_ar": "المدرسة أ",
+      "city": "Baghdad",
+      "city_ar": "بغداد"
+    },
+    {
+      "id": "B",
+      "name": "School B",
+      "name_ar": "المدرسة ب",
+      "city": "Erbil",
+      "city_ar": "أربيل"
+    },
+    {
+      "id": "C",
+      "name": "School C",
+      "name_ar": "المدرسة ج",
+      "city": "Sulaymaniyah",
+      "city_ar": "السليمانية"
+    }
+  ],
+  "scoring": {
+    "configured_weights": {
+      "risk_adjusted": 0.4,
+      "total_return": 0.3,
+      "thesis": 0.3
+    },
+    "weights": {
+      "risk_adjusted": 0.4,
+      "total_return": 0.3,
+      "thesis": 0.3
+    },
+    "pending": [],
+    "risk_free_rate": 0.04,
+    "min_weeks_for_sharpe": 4,
+    "thesis_scale": "percentile",
+    "thesis_min": 1.0,
+    "thesis_max": 5.0,
+    "judge_spread_alert": 25.0,
+    "criteria": [
+      {
+        "key": "clarity",
+        "label": "Clarity of the thesis",
+        "label_ar": "وضوح الأطروحة",
+        "weight": 1.0
+      },
+      {
+        "key": "evidence",
+        "label": "Evidence and research",
+        "label_ar": "الأدلة والبحث",
+        "weight": 1.0
+      },
+      {
+        "key": "risk",
+        "label": "Awareness of risk",
+        "label_ar": "الوعي بالمخاطر",
+        "weight": 1.0
+      },
+      {
+        "key": "reflection",
+        "label": "Reflection on results",
+        "label_ar": "مراجعة النتائج",
+        "weight": 1.0
+      }
+    ]
+  },
+  "rules": {
+    "grace_weeks": 1,
+    "max_position_weight": 25.0,
+    "drift_allowance": 2.0,
+    "min_holdings": 5,
+    "max_cash_weight": 50.0,
+    "max_cash_weeks": 2,
+    "penalties": {
+      "position_cap": 2.0,
+      "min_holdings": 2.0,
+      "idle_cash": 1.0,
+      "missing_week": 1.0,
+      "max_total": 15.0
+    },
+    "house_rules": [
+      {
+        "en": "Both team members attend the same school.",
+        "ar": "عضوا الفريق من المدرسة نفسها."
+      },
+      {
+        "en": "Accounts are issued by the organisers, one per team. No second accounts.",
+        "ar": "يصدر المنظّمون حساباً واحداً لكل فريق، ولا يُسمح بحسابات إضافية."
+      },
+      {
+        "en": "Stocks and funds only: no borrowing on margin, no short selling, no options.",
+        "ar": "الأسهم والصناديق فقط: لا اقتراض بالهامش، ولا بيع على المكشوف، ولا عقود خيارات."
+      },
+      {
+        "en": "The written thesis is the team's own work and is handed in before the final week.",
+        "ar": "الأطروحة المكتوبة من عمل الفريق نفسه، وتُسلَّم قبل الأسبوع الأخير."
+      }
+    ]
+  },
+  "field": {
+    "teams": 12,
+    "median_values": [
+      100000.0,
+      98551.0,
+      99548.18,
+      95405.4,
+      96877.54,
+      97721.67,
+      100489.69,
+      101538.56,
+      101158.09,
+      101489.68,
+      104582.28
+    ],
+    "value_low": 88973.81,
+    "value_high": 112959.99
+  },
+  "example": {
+    "steady": "T01",
+    "volatile": "T02",
+    "kind": "more_return_lower_sharpe"
+  },
+  "teams": [
+    {
+      "team_id": "T01",
+      "team_name": "Steady Hands",
+      "school": "A",
+      "members": [],
+      "rank": 1,
+      "rank_shared": false,
+      "composite": 89.1,
+      "composite_before_penalty": 89.1,
+      "penalty": 0,
+      "gap_to_next": null,
+      "values": [
+        100000.0,
+        99586.51,
+        100875.79,
+        99203.95,
+        100760.1,
+        101513.28,
+        103681.62,
+        104582.04,
+        103836.28,
+        104448.98,
+        106542.35
+      ],
+      "returns": [
+        -0.004135,
+        0.012946,
+        -0.016573,
+        0.015686,
+        0.007475,
+        0.02136,
+        0.008684,
+        -0.007131,
+        0.005901,
+        0.020042
+      ],
+      "carried_weeks": [],
+      "total_return": 0.065424,
+      "volatility": 0.088887,
+      "sharpe": 3.317651,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.016573,
+      "drawdown_peak_week": 2,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.02136
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.016573
+      },
+      "thesis": {
+        "score": 75.0,
+        "judges": 3,
+        "spread": 12.5,
+        "criteria": {
+          "clarity": 4.0,
+          "evidence": 4.0,
+          "risk": 4.333333,
+          "reflection": 3.666667
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 3.317651,
+          "percentile": 100.0,
+          "position": 1,
+          "weight": 0.4,
+          "points": 40.0,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.065424,
+          "percentile": 72.727273,
+          "position": 4,
+          "weight": 0.3,
+          "points": 21.8,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 75.0,
+          "percentile": 90.909091,
+          "position": 2,
+          "weight": 0.3,
+          "points": 27.3,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T07",
+      "team_name": "Dividend Desk",
+      "school": "A",
+      "members": [],
+      "rank": 2,
+      "rank_shared": false,
+      "composite": 70.9,
+      "composite_before_penalty": 70.9,
+      "penalty": 0,
+      "gap_to_next": 18.2,
+      "values": [
+        100000.0,
+        98964.05,
+        100184.14,
+        97604.7,
+        98310.25,
+        99339.93,
+        101502.42,
+        103083.94,
+        103373.05,
+        103357.06,
+        104860.28
+      ],
+      "returns": [
+        -0.010359,
+        0.012329,
+        -0.025747,
+        0.007229,
+        0.010474,
+        0.021769,
+        0.015581,
+        0.002805,
+        -0.000155,
+        0.014544
+      ],
+      "carried_weeks": [],
+      "total_return": 0.048603,
+      "volatility": 0.101564,
+      "sharpe": 2.095226,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.025747,
+      "drawdown_peak_week": 2,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.021769
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.025747
+      },
+      "thesis": {
+        "score": 70.833333,
+        "judges": 3,
+        "spread": 12.5,
+        "criteria": {
+          "clarity": 4.0,
+          "evidence": 3.666667,
+          "risk": 4.333333,
+          "reflection": 3.333333
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 2.095226,
+          "percentile": 81.818182,
+          "position": 3,
+          "weight": 0.4,
+          "points": 32.7,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.048603,
+          "percentile": 54.545455,
+          "position": 6,
+          "weight": 0.3,
+          "points": 16.4,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 70.833333,
+          "percentile": 72.727273,
+          "position": 3,
+          "weight": 0.3,
+          "points": 21.8,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T03",
+      "team_name": "All In Partners",
+      "school": "C",
+      "members": [],
+      "rank": 3,
+      "rank_shared": false,
+      "composite": 64.5,
+      "composite_before_penalty": 70.5,
+      "penalty": 6.0,
+      "gap_to_next": 6.4,
+      "values": [
+        100000.0,
+        98675.56,
+        103139.54,
+        96471.28,
+        98769.64,
+        99977.59,
+        103922.24,
+        107751.92,
+        105788.41,
+        105668.62,
+        111914.06
+      ],
+      "returns": [
+        -0.013244,
+        0.045239,
+        -0.064653,
+        0.023824,
+        0.01223,
+        0.039455,
+        0.036851,
+        -0.018223,
+        -0.001132,
+        0.059104
+      ],
+      "carried_weeks": [],
+      "total_return": 0.119141,
+      "volatility": 0.268028,
+      "sharpe": 2.1711,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.064653,
+      "drawdown_peak_week": 2,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 10,
+        "return": 0.059104
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.064653
+      },
+      "thesis": {
+        "score": 41.666667,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 3.0,
+          "evidence": 3.0,
+          "risk": 2.0,
+          "reflection": 2.666667
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 2.1711,
+          "percentile": 90.909091,
+          "position": 2,
+          "weight": 0.4,
+          "points": 36.4,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.119141,
+          "percentile": 100.0,
+          "position": 1,
+          "weight": 0.3,
+          "points": 30.0,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 41.666667,
+          "percentile": 13.636364,
+          "position": 10,
+          "weight": 0.3,
+          "points": 4.1,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": [
+        {
+          "code": "position_cap",
+          "week": 4,
+          "penalty": 2.0,
+          "detail": {
+            "ticker": "TECH1",
+            "weight": 38.0,
+            "cap": 25.0
+          }
+        },
+        {
+          "code": "position_cap",
+          "week": 5,
+          "penalty": 2.0,
+          "detail": {
+            "ticker": "TECH1",
+            "weight": 41.0,
+            "cap": 25.0
+          }
+        },
+        {
+          "code": "position_cap",
+          "week": 6,
+          "penalty": 2.0,
+          "detail": {
+            "ticker": "TECH1",
+            "weight": 36.0,
+            "cap": 25.0
+          }
+        }
+      ]
+    },
+    {
+      "team_id": "T11",
+      "team_name": "Second Opinion",
+      "school": "B",
+      "members": [],
+      "rank": 4,
+      "rank_shared": false,
+      "composite": 62.7,
+      "composite_before_penalty": 62.7,
+      "penalty": 0,
+      "gap_to_next": 1.8,
+      "values": [
+        100000.0,
+        97600.26,
+        99121.03,
+        95563.74,
+        95683.27,
+        96414.03,
+        99305.75,
+        101006.24,
+        100329.12,
+        100339.96,
+        105061.89
+      ],
+      "returns": [
+        -0.023997,
+        0.015582,
+        -0.035888,
+        0.001251,
+        0.007637,
+        0.029993,
+        0.017124,
+        -0.006704,
+        0.000108,
+        0.047059
+      ],
+      "carried_weeks": [],
+      "total_return": 0.050619,
+      "volatility": 0.175762,
+      "sharpe": 1.320068,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.044363,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 10,
+        "return": 0.047059
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.035888
+      },
+      "thesis": {
+        "score": 70.833333,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 4.0,
+          "evidence": 4.333333,
+          "risk": 3.0,
+          "reflection": 4.0
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.320068,
+          "percentile": 54.545455,
+          "position": 6,
+          "weight": 0.4,
+          "points": 21.8,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.050619,
+          "percentile": 63.636364,
+          "position": 5,
+          "weight": 0.3,
+          "points": 19.1,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 70.833333,
+          "percentile": 72.727273,
+          "position": 3,
+          "weight": 0.3,
+          "points": 21.8,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T04",
+      "team_name": "The Footnotes",
+      "school": "A",
+      "members": [],
+      "rank": 5,
+      "rank_shared": false,
+      "composite": 61.8,
+      "composite_before_penalty": 61.8,
+      "penalty": 0,
+      "gap_to_next": 0.9,
+      "values": [
+        100000.0,
+        98426.44,
+        98739.58,
+        95247.06,
+        97508.35,
+        98150.2,
+        101167.96,
+        101330.81,
+        101461.68,
+        101472.1,
+        104304.28
+      ],
+      "returns": [
+        -0.015736,
+        0.003181,
+        -0.035371,
+        0.023741,
+        0.006583,
+        0.030746,
+        0.00161,
+        0.001292,
+        0.000103,
+        0.027911
+      ],
+      "carried_weeks": [],
+      "total_return": 0.043043,
+      "volatility": 0.145226,
+      "sharpe": 1.307445,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.047529,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.030746
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.035371
+      },
+      "thesis": {
+        "score": 97.916667,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 5.0,
+          "evidence": 5.0,
+          "risk": 5.0,
+          "reflection": 4.666667
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.307445,
+          "percentile": 45.454545,
+          "position": 7,
+          "weight": 0.4,
+          "points": 18.2,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.043043,
+          "percentile": 45.454545,
+          "position": 7,
+          "weight": 0.3,
+          "points": 13.6,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 97.916667,
+          "percentile": 100.0,
+          "position": 1,
+          "weight": 0.3,
+          "points": 30.0,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T05",
+      "team_name": "Late Bell",
+      "school": "B",
+      "members": [],
+      "rank": 6,
+      "rank_shared": false,
+      "composite": 60.8,
+      "composite_before_penalty": 61.8,
+      "penalty": 1.0,
+      "gap_to_next": 1.0,
+      "values": [
+        100000.0,
+        98316.43,
+        100011.39,
+        95035.66,
+        96246.73,
+        97293.14,
+        97293.14,
+        105208.21,
+        104505.18,
+        104393.33,
+        107313.89
+      ],
+      "returns": [
+        -0.016836,
+        0.01724,
+        -0.049752,
+        0.012743,
+        0.010872,
+        0.0,
+        0.081353,
+        -0.006682,
+        -0.00107,
+        0.027977
+      ],
+      "carried_weeks": [
+        6
+      ],
+      "total_return": 0.073139,
+      "volatility": 0.242857,
+      "sharpe": 1.462413,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.049752,
+      "drawdown_peak_week": 2,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 7,
+        "return": 0.081353
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.049752
+      },
+      "thesis": {
+        "score": 52.083333,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 3.333333,
+          "evidence": 3.0,
+          "risk": 3.0,
+          "reflection": 3.0
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.462413,
+          "percentile": 72.727273,
+          "position": 4,
+          "weight": 0.4,
+          "points": 29.1,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.073139,
+          "percentile": 81.818182,
+          "position": 3,
+          "weight": 0.3,
+          "points": 24.5,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 52.083333,
+          "percentile": 27.272727,
+          "position": 9,
+          "weight": 0.3,
+          "points": 8.2,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": [
+        {
+          "code": "missing_week",
+          "week": 6,
+          "penalty": 1.0,
+          "detail": {}
+        }
+      ]
+    },
+    {
+      "team_id": "T02",
+      "team_name": "Moonshot Club",
+      "school": "B",
+      "members": [],
+      "rank": 7,
+      "rank_shared": false,
+      "composite": 41.8,
+      "composite_before_penalty": 41.8,
+      "penalty": 0,
+      "gap_to_next": 19.0,
+      "values": [
+        100000.0,
+        109200.0,
+        101446.8,
+        112403.05,
+        99139.49,
+        106971.51,
+        100767.17,
+        112959.99,
+        103584.31,
+        110213.71,
+        111536.27
+      ],
+      "returns": [
+        0.092,
+        -0.071,
+        0.108,
+        -0.118,
+        0.079,
+        -0.058,
+        0.121,
+        -0.083,
+        0.064,
+        0.012
+      ],
+      "carried_weeks": [],
+      "total_return": 0.115363,
+      "volatility": 0.646485,
+      "sharpe": 1.113659,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.118,
+      "drawdown_peak_week": 3,
+      "drawdown_trough_week": 4,
+      "best_week": {
+        "week": 7,
+        "return": 0.121
+      },
+      "worst_week": {
+        "week": 4,
+        "return": -0.118
+      },
+      "thesis": {
+        "score": 29.166667,
+        "judges": 3,
+        "spread": 12.5,
+        "criteria": {
+          "clarity": 2.333333,
+          "evidence": 2.0,
+          "risk": 2.0,
+          "reflection": 2.333333
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.113659,
+          "percentile": 36.363636,
+          "position": 8,
+          "weight": 0.4,
+          "points": 14.5,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.115363,
+          "percentile": 90.909091,
+          "position": 2,
+          "weight": 0.3,
+          "points": 27.3,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 29.166667,
+          "percentile": 0.0,
+          "position": 12,
+          "weight": 0.3,
+          "points": 0.0,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T10",
+      "team_name": "Cash Corner",
+      "school": "A",
+      "members": [],
+      "rank": 8,
+      "rank_shared": false,
+      "composite": 41.6,
+      "composite_before_penalty": 44.6,
+      "penalty": 3.0,
+      "gap_to_next": 0.2,
+      "values": [
+        100000.0,
+        99734.81,
+        99725.88,
+        98587.69,
+        99223.35,
+        99419.49,
+        100891.77,
+        101331.04,
+        100854.5,
+        101507.26,
+        102179.07
+      ],
+      "returns": [
+        -0.002652,
+        -9e-05,
+        -0.011413,
+        0.006448,
+        0.001977,
+        0.014809,
+        0.004354,
+        -0.004703,
+        0.006472,
+        0.006618
+      ],
+      "carried_weeks": [],
+      "total_return": 0.021791,
+      "volatility": 0.05273,
+      "sharpe": 1.407732,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.014123,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.014809
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.011413
+      },
+      "thesis": {
+        "score": 56.25,
+        "judges": 3,
+        "spread": 0.0,
+        "criteria": {
+          "clarity": 3.0,
+          "evidence": 3.0,
+          "risk": 4.0,
+          "reflection": 3.0
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.407732,
+          "percentile": 63.636364,
+          "position": 5,
+          "weight": 0.4,
+          "points": 25.5,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.021791,
+          "percentile": 27.272727,
+          "position": 9,
+          "weight": 0.3,
+          "points": 8.2,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 56.25,
+          "percentile": 36.363636,
+          "position": 8,
+          "weight": 0.3,
+          "points": 10.9,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": [
+        {
+          "code": "idle_cash",
+          "week": 4,
+          "penalty": 1.0,
+          "detail": {
+            "cash": 61.0,
+            "limit": 50.0,
+            "run": 3
+          }
+        },
+        {
+          "code": "idle_cash",
+          "week": 5,
+          "penalty": 1.0,
+          "detail": {
+            "cash": 57.99,
+            "limit": 50.0,
+            "run": 4
+          }
+        },
+        {
+          "code": "idle_cash",
+          "week": 6,
+          "penalty": 1.0,
+          "detail": {
+            "cash": 55.0,
+            "limit": 50.0,
+            "run": 5
+          }
+        }
+      ]
+    },
+    {
+      "team_id": "T06",
+      "team_name": "Index Huggers",
+      "school": "C",
+      "members": [],
+      "rank": 9,
+      "rank_shared": false,
+      "composite": 38.2,
+      "composite_before_penalty": 38.2,
+      "penalty": 0,
+      "gap_to_next": 3.4,
+      "values": [
+        100000.0,
+        98004.15,
+        98977.72,
+        94134.48,
+        95425.39,
+        96467.48,
+        100212.21,
+        101382.01,
+        100850.63,
+        100696.85,
+        104166.07
+      ],
+      "returns": [
+        -0.019959,
+        0.009934,
+        -0.048933,
+        0.013713,
+        0.01092,
+        0.038819,
+        0.011673,
+        -0.005241,
+        -0.001525,
+        0.034452
+      ],
+      "carried_weeks": [],
+      "total_return": 0.041661,
+      "volatility": 0.184104,
+      "sharpe": 1.025551,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.058655,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.038819
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.048933
+      },
+      "thesis": {
+        "score": 64.583333,
+        "judges": 3,
+        "spread": 18.75,
+        "criteria": {
+          "clarity": 3.666667,
+          "evidence": 4.0,
+          "risk": 3.333333,
+          "reflection": 3.333333
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 1.025551,
+          "percentile": 27.272727,
+          "position": 9,
+          "weight": 0.4,
+          "points": 10.9,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.041661,
+          "percentile": 36.363636,
+          "position": 8,
+          "weight": 0.3,
+          "points": 10.9,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 64.583333,
+          "percentile": 54.545455,
+          "position": 6,
+          "weight": 0.3,
+          "points": 16.4,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T12",
+      "team_name": "Balance Sheet",
+      "school": "C",
+      "members": [],
+      "rank": 10,
+      "rank_shared": false,
+      "composite": 34.6,
+      "composite_before_penalty": 34.6,
+      "penalty": 0,
+      "gap_to_next": 3.6,
+      "values": [
+        100000.0,
+        97458.82,
+        97400.01,
+        93877.05,
+        95246.23,
+        94824.8,
+        98787.83,
+        99913.13,
+        98843.83,
+        99601.66,
+        102008.35
+      ],
+      "returns": [
+        -0.025412,
+        -0.000603,
+        -0.03617,
+        0.014585,
+        -0.004425,
+        0.041793,
+        0.011391,
+        -0.010702,
+        0.007667,
+        0.024163
+      ],
+      "carried_weeks": [],
+      "total_return": 0.020084,
+      "volatility": 0.166023,
+      "sharpe": 0.461725,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.061229,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.041793
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.03617
+      },
+      "thesis": {
+        "score": 70.833333,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 4.0,
+          "evidence": 3.666667,
+          "risk": 4.0,
+          "reflection": 3.666667
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": 0.461725,
+          "percentile": 18.181818,
+          "position": 10,
+          "weight": 0.4,
+          "points": 7.3,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": 0.020084,
+          "percentile": 18.181818,
+          "position": 10,
+          "weight": 0.3,
+          "points": 5.5,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 70.833333,
+          "percentile": 72.727273,
+          "position": 3,
+          "weight": 0.3,
+          "points": 21.8,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": []
+    },
+    {
+      "team_id": "T09",
+      "team_name": "Paper Bulls",
+      "school": "C",
+      "members": [],
+      "rank": 11,
+      "rank_shared": false,
+      "composite": 13.6,
+      "composite_before_penalty": 13.6,
+      "penalty": 0.0,
+      "gap_to_next": 21.0,
+      "values": [
+        100000.0,
+        99100.51,
+        99370.48,
+        91262.76,
+        92213.01,
+        93187.96,
+        96270.54,
+        97249.12,
+        94447.78,
+        94556.74,
+        97549.9
+      ],
+      "returns": [
+        -0.008995,
+        0.002724,
+        -0.081591,
+        0.010412,
+        0.010573,
+        0.033079,
+        0.010165,
+        -0.028806,
+        0.001154,
+        0.031655
+      ],
+      "carried_weeks": [],
+      "total_return": -0.024501,
+      "volatility": 0.239862,
+      "sharpe": -0.589136,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.087372,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.033079
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.081591
+      },
+      "thesis": {
+        "score": 58.333333,
+        "judges": 3,
+        "spread": 62.5,
+        "criteria": {
+          "clarity": 3.666667,
+          "evidence": 3.0,
+          "risk": 3.0,
+          "reflection": 3.666667
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": -0.589136,
+          "percentile": 0.0,
+          "position": 12,
+          "weight": 0.4,
+          "points": 0.0,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": -0.024501,
+          "percentile": 0.0,
+          "position": 12,
+          "weight": 0.3,
+          "points": 0.0,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 58.333333,
+          "percentile": 45.454545,
+          "position": 7,
+          "weight": 0.3,
+          "points": 13.6,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": [
+        {
+          "code": "judge_spread",
+          "week": null,
+          "penalty": 0.0,
+          "detail": {
+            "spread": 62.5
+          }
+        }
+      ]
+    },
+    {
+      "team_id": "T08",
+      "team_name": "Two Tickers",
+      "school": "B",
+      "members": [],
+      "rank": 12,
+      "rank_shared": false,
+      "composite": 6.4,
+      "composite_before_penalty": 10.4,
+      "penalty": 4.0,
+      "gap_to_next": 7.2,
+      "values": [
+        100000.0,
+        96053.92,
+        97444.67,
+        88973.81,
+        91165.5,
+        94029.86,
+        98856.33,
+        101695.11,
+        98721.0,
+        98875.52,
+        99784.06
+      ],
+      "returns": [
+        -0.039461,
+        0.014479,
+        -0.08693,
+        0.024633,
+        0.031419,
+        0.051329,
+        0.028716,
+        -0.029245,
+        0.001565,
+        0.009189
+      ],
+      "carried_weeks": [],
+      "total_return": -0.002159,
+      "volatility": 0.297475,
+      "sharpe": -0.032355,
+      "sharpe_status": "ok",
+      "max_drawdown": 0.110262,
+      "drawdown_peak_week": 0,
+      "drawdown_trough_week": 3,
+      "best_week": {
+        "week": 6,
+        "return": 0.051329
+      },
+      "worst_week": {
+        "week": 3,
+        "return": -0.08693
+      },
+      "thesis": {
+        "score": 41.666667,
+        "judges": 3,
+        "spread": 6.25,
+        "criteria": {
+          "clarity": 3.0,
+          "evidence": 2.666667,
+          "risk": 2.0,
+          "reflection": 3.0
+        }
+      },
+      "components": {
+        "risk_adjusted": {
+          "value": -0.032355,
+          "percentile": 9.090909,
+          "position": 11,
+          "weight": 0.4,
+          "points": 3.6,
+          "max_points": 40.0,
+          "status": "ok"
+        },
+        "total_return": {
+          "value": -0.002159,
+          "percentile": 9.090909,
+          "position": 11,
+          "weight": 0.3,
+          "points": 2.7,
+          "max_points": 30.0,
+          "status": "ok"
+        },
+        "thesis": {
+          "value": 41.666667,
+          "percentile": 13.636364,
+          "position": 10,
+          "weight": 0.3,
+          "points": 4.1,
+          "max_points": 30.0,
+          "status": "ok"
+        }
+      },
+      "flags": [
+        {
+          "code": "min_holdings",
+          "week": 2,
+          "penalty": 2.0,
+          "detail": {
+            "holdings": 3,
+            "minimum": 5
+          }
+        },
+        {
+          "code": "min_holdings",
+          "week": 3,
+          "penalty": 2.0,
+          "detail": {
+            "holdings": 3,
+            "minimum": 5
+          }
+        }
+      ]
+    }
+  ]
+}

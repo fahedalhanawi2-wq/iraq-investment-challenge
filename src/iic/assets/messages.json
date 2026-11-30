@@ -1,0 +1,590 @@
+{
+  "en": {
+    "meta": {
+      "title": "{name}: standings and scoring",
+      "title_sample": "{name}: sample standings and how scoring works",
+      "description": "Standings and scoring rules for an inter-school stock market competition in Iraq. Teams are ranked on risk-adjusted performance, return and a written investment thesis.",
+      "description_proposal": "Standings and scoring rules for a proposed inter-school stock market competition in Iraq. Teams are ranked on risk-adjusted performance, return and a written investment thesis.",
+      "description_sample": "Scoring rules and a sample leaderboard for a proposed inter-school stock market competition in Iraq. The teams and results shown are invented sample data."
+    },
+    "skip": "Skip to the standings",
+    "lang": { "label": "Language" },
+    "notice": {
+      "sample": {
+        "title": "Sample data.",
+        "body": "The teams and results on this page are invented to show how scoring works."
+      }
+    },
+    "status": {
+      "proposal": "Proposed format",
+      "running": "Week {week} of {weeks}",
+      "finished": "Final standings"
+    },
+    "hero": {
+      "lede": "Schools in different cities compete on one simulated stock market. Each team is scored on how well it invests and how well it explains its decisions, not on who got lucky.",
+      "lede_proposal": "In this proposed format, schools in different cities would compete on one simulated stock market. Each team would be scored on how well it invests and how well it explains its decisions, not on who got lucky.",
+      "draft": "This competition is a proposal and has not been held. The rules, dates and schools shown here are a draft for the organisers to confirm."
+    },
+    "facts": {
+      "title": "The format at a glance",
+      "status": "Status",
+      "schools": "Schools",
+      "schools_value": { "one": "{count} school: {places}", "other": "{count} schools: {places}" },
+      "team": "Team size",
+      "team_value": { "one": "{count} student", "other": "{count} students" },
+      "length": "Length",
+      "length_value": { "one": "{count} week", "other": "{count} weeks" },
+      "cash": "Starting cash",
+      "cash_value": "{amount} in simulated money",
+      "platform": "Trading platform",
+      "dates": "Dates",
+      "dates_tbc": "To be confirmed",
+      "dates_range": "{start} to {end}"
+    },
+    "nav": { "label": "Page sections", "standings": "Standings", "scoring": "How scoring works", "rules": "Rules" },
+    "standings": {
+      "title": "Standings",
+      "after": "After week {week} of {weeks}",
+      "sample": "Sample",
+      "none": "No readings yet. Every team is at its starting cash.",
+      "caption": "Teams ranked by composite score. Select a team name to see how its score was reached.",
+      "hint": "Select a team to see how its score was reached.",
+      "provisional": "Provisional ranking. Not scored yet: {parts}. Until then the other parts carry the full weight.",
+      "empty": "No teams from this school.",
+      "count": "Showing {shown} of {total} teams",
+      "legend": "The bar shows the points earned from each part, before penalties.",
+      "weeks": "Weeks completed: {week} of {weeks}"
+    },
+    "filter": { "label": "Show", "all": "All schools" },
+    "sort": { "label": "Sort by" },
+    "col": {
+      "rank": "Rank",
+      "team": "Team",
+      "school": "School",
+      "score": "Score",
+      "return": "Return",
+      "sharpe": "Sharpe ratio",
+      "drawdown": "Max drawdown",
+      "thesis": "Thesis",
+      "trend": "Value by week",
+      "flags": "Flags"
+    },
+    "team": { "details": "{team}: show how the score was reached" },
+    "spark": { "label": "Portfolio value by week: from {start} to {end}. Low {low}, high {high}." },
+    "flag": {
+      "none": "No flags",
+      "penalty": "Points lost",
+      "short": {
+        "missing_week": "Missed reading",
+        "position_cap": "Over the position cap",
+        "min_holdings": "Too few stocks",
+        "idle_cash": "Idle cash",
+        "flat_portfolio": "No movement",
+        "no_thesis": "No thesis",
+        "judge_spread": "Judges differ"
+      },
+      "long": {
+        "missing_week": "Week {week}: no reading was recorded, so the previous value was carried forward.",
+        "position_cap": "Week {week}: {ticker} made up {weight}% of the portfolio. The limit is {cap}%.",
+        "min_holdings": "Week {week}: the portfolio held {holdings} different stocks. The minimum is {minimum}.",
+        "idle_cash": {
+          "one": "Week {week}: cash was above {limit}% of the portfolio for {count} week (now {cash}%).",
+          "other": "Week {week}: cash stayed above {limit}% of the portfolio for {count} weeks in a row (now {cash}%)."
+        },
+        "flat_portfolio": "The portfolio's value never changed, so it has no Sharpe ratio and earns no risk-adjusted points.",
+        "no_thesis": "No thesis was scored, so the team earns no thesis points.",
+        "judge_spread": "The judges' scores for this thesis differ by {spread} points. Worth a second look."
+      },
+      "cost": { "one": "{count} point off", "other": "{count} points off" }
+    },
+    "panel": {
+      "why": "Why this rank",
+      "rankline": "Rank {rank} of {teams}, with {score} points.",
+      "gap": "{gap} points behind rank {next}.",
+      "level": "Level on points with rank {next}, which has the smaller max drawdown.",
+      "shared": "Level on points and on max drawdown with another team, so rank {rank} is shared.",
+      "leader": "Top of the table.",
+      "flags": "Flags",
+      "path": "Portfolio value by week ({currency})",
+      "thesis": "Thesis scores",
+      "close": "Close"
+    },
+    "part": {
+      "risk_adjusted": "Risk-adjusted performance",
+      "total_return": "Total return",
+      "thesis": "Investment thesis",
+      "pending": "Not scored yet",
+      "rank_of": "percentile rank",
+      "points": "{points} of {max} points",
+      "detail": {
+        "risk_adjusted": "Sharpe ratio {value}, place {position} of {teams}",
+        "total_return": "Return {value}, place {position} of {teams}",
+        "thesis": "Judges' average {value} of 100, place {position} of {teams}"
+      },
+      "undefined": {
+        "risk_adjusted": "No Sharpe ratio",
+        "total_return": "No return yet",
+        "thesis": "No thesis scored"
+      }
+    },
+    "unit": { "points": "points" },
+    "sum": {
+      "before": "Before penalties",
+      "penalties": "Penalties",
+      "composite": "Composite score",
+      "cap": "Penalties are capped at {cap} points."
+    },
+    "legend": { "median": "Field median" },
+    "chart": {
+      "week": "Week {week}",
+      "start": "Start",
+      "aria": "Line chart of portfolio value by week. The table below the chart holds the same values."
+    },
+    "stat": {
+      "volatility": "Volatility (annualised)",
+      "drawdown": "Max drawdown",
+      "span": "from week {from} to week {to}",
+      "span_start": "from the start to week {to}",
+      "in_week": "in week {week}",
+      "best": "Best week",
+      "worst": "Worst week",
+      "none": "Not enough weeks yet"
+    },
+    "table": {
+      "weekly": "Weekly values",
+      "week": "Week",
+      "date": "Date",
+      "value": "Value",
+      "return": "Weekly return",
+      "median": "Field median",
+      "carried": "carried forward"
+    },
+    "thesis": {
+      "judges": { "one": "Scored by {count} judge.", "other": "Scored by {count} judges." },
+      "average": "Average {score} of 100.",
+      "spread": "Highest judge minus lowest: {spread} points.",
+      "scale": "Each criterion is scored from {min} to {max}.",
+      "none": "No thesis has been scored for this team."
+    },
+    "scoring": {
+      "title": "How scoring works",
+      "intro": "A team that puts everything into one stock can top a ranking by return and still have invested badly. So the score looks at three things, and the largest share goes to return earned per unit of risk.",
+      "draft": "The weights and limits shown here are proposed. The organisers can change every one of them in a single settings file.",
+      "weights": "How the score is split between the three parts",
+      "of_score": "of the score",
+      "rate": "The safe rate used is {rate} a year.",
+      "body": {
+        "risk_adjusted": "Measured with the Sharpe ratio: the average weekly return above a safe rate, divided by how much the weekly returns swing. Steady gains score higher than the same gains with wild swings.",
+        "total_return": "How much the portfolio grew from its starting cash to the latest weekly reading.",
+        "thesis": "Each team writes down why it invested the way it did. Judges score the thesis on: {criteria}."
+      },
+      "add_title": "Adding the three parts",
+      "add_body": "Each part is turned into a percentile rank: 0 for the lowest team in the field, 100 for the highest, with level teams sharing the middle. That puts a Sharpe ratio, a return and a rubric score on one scale, so the weights mean what they say. A part's points are its weight times its percentile rank, rounded to one decimal place. The composite score is the sum of the three, minus any points lost for breaking a rule.",
+      "add_rubric": "The thesis is the exception: the judges' average out of 100 is used as it is, without ranking.",
+      "formula": "Composite = {ra}% × risk-adjusted rank + {tr}% × return rank + {th}% × thesis rank − penalties",
+      "tie": "Teams level on points are separated by max drawdown: the smaller fall is placed first. Teams level on both share the rank.",
+      "terms_title": "The terms",
+      "term": {
+        "return": "Return",
+        "return_def": "The change in a portfolio's value, as a percentage.",
+        "volatility": "Volatility",
+        "volatility_def": "How much weekly returns swing around their average. Higher means a bumpier ride.",
+        "sharpe": "Sharpe ratio",
+        "sharpe_def": "Return above a safe rate, per unit of volatility. Higher is better.",
+        "drawdown": "Max drawdown",
+        "drawdown_def": "The deepest fall from a peak to a later low.",
+        "percentile": "Percentile rank",
+        "percentile_def": "A team's place in the field on a scale from 0 to 100."
+      },
+      "caution_title": "A caution about small samples",
+      "caution_body": {
+        "one": "A Sharpe ratio worked out from {count} weekly return is noisy. Over so short a period it is a rough guide, not a precise measurement, and one lucky or unlucky week can move it a long way. That is one reason it is only part of the score.",
+        "other": "A Sharpe ratio worked out from {count} weekly returns is noisy. Over so short a period it is a rough guide, not a precise measurement, and one lucky or unlucky week can move it a long way. That is one reason it is only part of the score."
+      }
+    },
+    "example": {
+      "title": "A worked example",
+      "sample": "From the sample data",
+      "chart": "Line chart of the two teams' portfolio values by week. The table after the chart holds the same values.",
+      "weekly": "Weekly values for both teams",
+      "more": "{b} made more money than {a}: {b_ret} against {a_ret}. But it took a far bumpier road, falling {b_dd} from its peak at one point, against {a_dd} for {a}. Per unit of risk, {a} did better: a Sharpe ratio of {a_sharpe} against {b_sharpe}.",
+      "plain": "{a} and {b} took different roads over the same weeks. The table shows what each road looked like.",
+      "rank": "Overall, {a} is ranked {a_rank} and {b} is ranked {b_rank} of {teams}.",
+      "caption": "The two teams side by side",
+      "measure": "Measure",
+      "row": {
+        "return": "Total return",
+        "volatility": "Volatility (annualised)",
+        "sharpe": "Sharpe ratio",
+        "drawdown": "Max drawdown",
+        "worst": "Worst week",
+        "place": "Place on risk-adjusted performance",
+        "points": "Points for risk-adjusted performance",
+        "rank": "Overall rank"
+      },
+      "of": "{n} of {teams}"
+    },
+    "rules": {
+      "title": "Proposed rules",
+      "title_live": "Rules",
+      "intro": "These limits are checked every week from the holdings each team records. Each breach costs points.",
+      "auto_title": "Limits checked every week",
+      "col_rule": "Rule",
+      "col_cost": "Points off",
+      "criteria_title": "What the judges score",
+      "position": "No single stock above {cap}% of the portfolio. A position may drift up to {drift} percentage points higher as prices move.",
+      "position_strict": "No single stock above {cap}% of the portfolio.",
+      "holdings": "The portfolio holds at least this many different stocks: {minimum}.",
+      "cash": {
+        "=0": "Cash may not be above {limit}% of the portfolio in any week.",
+        "one": "Cash may not stay above {limit}% of the portfolio for more than {count} week.",
+        "other": "Cash may not stay above {limit}% of the portfolio for more than {count} weeks in a row."
+      },
+      "checkin": "A portfolio value is recorded every week. If a week is missed, the previous value is carried forward.",
+      "grace": {
+        "=0": "The limits apply from the first week.",
+        "one": "The limits are not checked in the first week, while portfolios are being built.",
+        "other": "The limits are not checked in the first {count} weeks, while portfolios are being built."
+      },
+      "penalty": {
+        "=0": "No points taken off.",
+        "one": "{count} point off for each week in breach.",
+        "other": "{count} points off for each week in breach."
+      },
+      "penalty_missing": {
+        "=0": "No points taken off.",
+        "one": "{count} point off for each missed week.",
+        "other": "{count} points off for each missed week."
+      },
+      "cap": "A team never loses more than {cap} points in total.",
+      "thesis": "The written thesis is scored by the judges from {min} to {max} on each criterion, and the scores are averaged.",
+      "house_title": "Rules the organisers enforce",
+      "house_note": "These cannot be checked from weekly snapshots."
+    },
+    "footer": {
+      "built": "Built by",
+      "source": "Source code and scoring rules",
+      "data": "Standings as a JSON file",
+      "proposal": "This competition is a proposal and has not been held.",
+      "generated": "The standings are generated from the organisers' spreadsheets by an open scoring script."
+    }
+  },
+  "ar": {
+    "meta": {
+      "title": "{name}: الترتيب وطريقة الاحتساب",
+      "title_sample": "{name}: ترتيب تجريبي وشرح طريقة الاحتساب",
+      "description": "جدول الترتيب وقواعد الاحتساب لمسابقة في سوق الأسهم بين مدارس في العراق. تُرتَّب الفرق بحسب الأداء المعدّل بالمخاطر والعائد وأطروحة استثمارية مكتوبة.",
+      "description_proposal": "جدول الترتيب وقواعد الاحتساب لمسابقة مقترحة في سوق الأسهم بين مدارس في العراق. تُرتَّب الفرق بحسب الأداء المعدّل بالمخاطر والعائد وأطروحة استثمارية مكتوبة.",
+      "description_sample": "قواعد الاحتساب وجدول ترتيب تجريبي لمسابقة مقترحة في سوق الأسهم بين مدارس في العراق. الفرق والنتائج المعروضة بيانات تجريبية غير حقيقية."
+    },
+    "skip": "انتقل إلى جدول الترتيب",
+    "lang": { "label": "اللغة" },
+    "notice": {
+      "sample": {
+        "title": "بيانات تجريبية.",
+        "body": "الفرق والنتائج في هذه الصفحة غير حقيقية، وُضعت لتوضيح طريقة احتساب النقاط."
+      }
+    },
+    "status": {
+      "proposal": "صيغة مقترحة",
+      "running": "الأسبوع {week} من {weeks}",
+      "finished": "الترتيب النهائي"
+    },
+    "hero": {
+      "lede": "تتنافس مدارس من مدن مختلفة في سوق أسهم افتراضية واحدة. يُقيَّم كل فريق على حسن استثماره وعلى قدرته على شرح قراراته، لا على الحظ.",
+      "lede_proposal": "وفق الصيغة المقترحة، تتنافس مدارس من مدن مختلفة في سوق أسهم افتراضية واحدة، ويُقيَّم كل فريق على حسن استثماره وعلى قدرته على شرح قراراته، لا على الحظ.",
+      "draft": "ما زالت هذه المسابقة مقترحاً ولم تُنظَّم بعد. القواعد والتواريخ والمدارس المعروضة هنا مسودة بانتظار مراجعة المنظّمين واعتمادهم."
+    },
+    "facts": {
+      "title": "الصيغة في سطور",
+      "status": "الحالة",
+      "schools": "المدارس",
+      "schools_value": {
+        "one": "مدرسة واحدة: {places}",
+        "two": "مدرستان: {places}",
+        "few": "{count} مدارس: {places}",
+        "many": "{count} مدرسة: {places}",
+        "other": "{count} مدرسة: {places}"
+      },
+      "team": "حجم الفريق",
+      "team_value": {
+        "one": "طالب واحد",
+        "two": "طالبان",
+        "few": "{count} طلاب",
+        "many": "{count} طالباً",
+        "other": "{count} طالب"
+      },
+      "length": "المدة",
+      "length_value": {
+        "one": "أسبوع واحد",
+        "two": "أسبوعان",
+        "few": "{count} أسابيع",
+        "many": "{count} أسبوعاً",
+        "other": "{count} أسبوع"
+      },
+      "cash": "رأس المال عند البدء",
+      "cash_value": "{amount} (نقد افتراضي)",
+      "platform": "منصة التداول",
+      "dates": "التواريخ",
+      "dates_tbc": "تُحدَّد لاحقاً",
+      "dates_range": "من {start} إلى {end}"
+    },
+    "nav": { "label": "أقسام الصفحة", "standings": "جدول الترتيب", "scoring": "طريقة الاحتساب", "rules": "القواعد" },
+    "standings": {
+      "title": "جدول الترتيب",
+      "after": "بعد الأسبوع {week} من {weeks}",
+      "sample": "تجريبي",
+      "none": "لا قراءات حتى الآن. كل الفرق عند رأس مالها الابتدائي.",
+      "caption": "الفرق مرتّبة بحسب النتيجة الإجمالية. اختر اسم الفريق لعرض طريقة احتساب نتيجته.",
+      "hint": "اختر فريقاً لعرض طريقة احتساب نتيجته.",
+      "provisional": "ترتيب مؤقت. لم يُحتسب بعد: {parts}. إلى ذلك الحين تتحمّل الأجزاء الأخرى الوزن كاملاً.",
+      "empty": "لا فرق من هذه المدرسة.",
+      "count": "الفرق المعروضة: {shown} من {total}",
+      "legend": "يبيّن الشريط النقاط المكتسبة من كل جزء قبل الخصم.",
+      "weeks": "الأسابيع المنجزة: {week} من {weeks}"
+    },
+    "filter": { "label": "عرض", "all": "كل المدارس" },
+    "sort": { "label": "ترتيب حسب" },
+    "col": {
+      "rank": "الترتيب",
+      "team": "الفريق",
+      "school": "المدرسة",
+      "score": "النقاط",
+      "return": "العائد",
+      "sharpe": "نسبة شارب",
+      "drawdown": "أقصى تراجع",
+      "thesis": "الأطروحة",
+      "trend": "القيمة أسبوعياً",
+      "flags": "ملاحظات"
+    },
+    "team": { "details": "{team}: عرض طريقة احتساب النتيجة" },
+    "spark": { "label": "قيمة المحفظة أسبوعياً: من {start} إلى {end}. الأدنى {low}، الأعلى {high}." },
+    "flag": {
+      "none": "لا ملاحظات",
+      "penalty": "النقاط المخصومة",
+      "short": {
+        "missing_week": "قراءة ناقصة",
+        "position_cap": "تجاوز سقف السهم",
+        "min_holdings": "أسهم أقل من الحد",
+        "idle_cash": "نقد معطَّل",
+        "flat_portfolio": "محفظة بلا حركة",
+        "no_thesis": "بلا أطروحة",
+        "judge_spread": "تباين الحكّام"
+      },
+      "long": {
+        "missing_week": "الأسبوع {week}: لم تُسجَّل قراءة، فاعتُمدت قيمة الأسبوع السابق.",
+        "position_cap": "الأسبوع {week}: بلغ وزن {ticker} {weight}% من المحفظة، والحد الأقصى {cap}%.",
+        "min_holdings": "الأسبوع {week}: عدد الأسهم المختلفة في المحفظة {holdings}، والحد الأدنى {minimum}.",
+        "idle_cash": {
+          "one": "الأسبوع {week}: تجاوز النقد {limit}% من المحفظة أسبوعاً واحداً (النسبة الآن {cash}%).",
+          "two": "الأسبوع {week}: بقي النقد فوق {limit}% من المحفظة أسبوعين متتاليين (النسبة الآن {cash}%).",
+          "few": "الأسبوع {week}: بقي النقد فوق {limit}% من المحفظة {count} أسابيع متتالية (النسبة الآن {cash}%).",
+          "many": "الأسبوع {week}: بقي النقد فوق {limit}% من المحفظة {count} أسبوعاً متتالياً (النسبة الآن {cash}%).",
+          "other": "الأسبوع {week}: بقي النقد فوق {limit}% من المحفظة {count} أسبوع متتالٍ (النسبة الآن {cash}%)."
+        },
+        "flat_portfolio": "لم تتغيّر قيمة المحفظة إطلاقاً، فلا تُحتسب لها نسبة شارب ولا نقاط للأداء المعدّل بالمخاطر.",
+        "no_thesis": "لم تُقيَّم أطروحة لهذا الفريق، فلا نقاط له عن الأطروحة.",
+        "judge_spread": "تتفاوت درجات الحكّام لهذه الأطروحة بمقدار {spread} نقطة. يُستحسن مراجعتها."
+      },
+      "cost": {
+        "one": "خصم نقطة واحدة",
+        "two": "خصم نقطتين",
+        "few": "خصم {count} نقاط",
+        "many": "خصم {count} نقطة",
+        "other": "خصم {count} نقطة"
+      }
+    },
+    "panel": {
+      "why": "لماذا هذا الترتيب",
+      "rankline": "الترتيب {rank} من {teams}، برصيد {score} نقطة.",
+      "gap": "بفارق {gap} نقطة عن صاحب الترتيب {next}.",
+      "level": "تعادل في النقاط مع صاحب الترتيب {next}، ويتقدّم صاحب التراجع الأقل.",
+      "shared": "تعادل في النقاط وفي أقصى تراجع مع فريق آخر، فيتقاسمان الترتيب {rank}.",
+      "leader": "في صدارة الجدول.",
+      "flags": "الملاحظات",
+      "path": "قيمة المحفظة أسبوعاً بأسبوع ({currency})",
+      "thesis": "درجات الأطروحة",
+      "close": "إغلاق"
+    },
+    "part": {
+      "risk_adjusted": "الأداء المعدّل بالمخاطر",
+      "total_return": "العائد الكلي",
+      "thesis": "أطروحة الاستثمار",
+      "pending": "لم يُحتسب بعد",
+      "rank_of": "الرتبة المئينية",
+      "points": "{points} من {max} نقطة",
+      "detail": {
+        "risk_adjusted": "نسبة شارب {value}، المرتبة {position} من {teams}",
+        "total_return": "العائد {value}، المرتبة {position} من {teams}",
+        "thesis": "متوسط الحكّام {value} من 100، المرتبة {position} من {teams}"
+      },
+      "undefined": {
+        "risk_adjusted": "لا نسبة شارب",
+        "total_return": "لا عائد بعد",
+        "thesis": "لا أطروحة مقيَّمة"
+      }
+    },
+    "unit": { "points": "نقطة" },
+    "sum": {
+      "before": "قبل الخصم",
+      "penalties": "الخصم",
+      "composite": "النتيجة الإجمالية",
+      "cap": "لا يتجاوز مجموع الخصم {cap} نقطة."
+    },
+    "legend": { "median": "وسيط الفرق" },
+    "chart": {
+      "week": "الأسبوع {week}",
+      "start": "البداية",
+      "aria": "رسم خطي لقيمة المحفظة أسبوعاً بأسبوع. الجدول أسفل الرسم يضم القيم نفسها."
+    },
+    "stat": {
+      "volatility": "التذبذب (سنوياً)",
+      "drawdown": "أقصى تراجع",
+      "span": "من الأسبوع {from} إلى الأسبوع {to}",
+      "span_start": "من البداية إلى الأسبوع {to}",
+      "in_week": "في الأسبوع {week}",
+      "best": "أفضل أسبوع",
+      "worst": "أسوأ أسبوع",
+      "none": "الأسابيع غير كافية بعد"
+    },
+    "table": {
+      "weekly": "القيم الأسبوعية",
+      "week": "الأسبوع",
+      "date": "التاريخ",
+      "value": "القيمة",
+      "return": "العائد الأسبوعي",
+      "median": "وسيط الفرق",
+      "carried": "قيمة منقولة"
+    },
+    "thesis": {
+      "judges": {
+        "one": "قيّمها حكَم واحد.",
+        "two": "قيّمها حكَمان.",
+        "few": "قيّمها {count} حكّام.",
+        "many": "قيّمها {count} حكَماً.",
+        "other": "قيّمها {count} حكَم."
+      },
+      "average": "المتوسط {score} من 100.",
+      "spread": "الفارق بين أعلى الحكّام وأدناهم: {spread} نقطة.",
+      "scale": "تُقيَّم كل فقرة من {min} إلى {max}.",
+      "none": "لم تُقيَّم أطروحة لهذا الفريق."
+    },
+    "scoring": {
+      "title": "طريقة احتساب النقاط",
+      "intro": "قد يتصدّر فريق ترتيب العوائد لأنه وضع أمواله كلها في سهم واحد، ومع ذلك يكون استثماره سيئاً. لذلك تنظر النتيجة إلى ثلاثة أمور، والحصة الأكبر للعائد المتحقق مقابل كل وحدة مخاطرة.",
+      "draft": "الأوزان والحدود المعروضة هنا مقترحة، ويستطيع المنظّمون تعديلها كلها من ملف إعدادات واحد.",
+      "weights": "توزيع النتيجة على الأجزاء الثلاثة",
+      "of_score": "من النتيجة",
+      "rate": "المعدل الآمن المعتمد: {rate} سنوياً.",
+      "body": {
+        "risk_adjusted": "يُقاس بنسبة شارب: متوسط العائد الأسبوعي فوق عائد آمن، مقسوماً على مقدار تذبذب العوائد الأسبوعية. المكاسب المستقرة تتقدّم على المكاسب نفسها حين ترافقها تقلبات حادة.",
+        "total_return": "مقدار نمو المحفظة من رأس مالها الابتدائي حتى آخر قراءة أسبوعية.",
+        "thesis": "يكتب كل فريق أسباب قراراته الاستثمارية. يقيّم الحكّام الأطروحة وفق: {criteria}."
+      },
+      "add_title": "جمع الأجزاء الثلاثة",
+      "add_body": "يُحوَّل كل جزء إلى رتبة مئينية: 0 لأدنى فريق و100 لأعلى فريق، وتتقاسم الفرق المتعادلة الوسط. بذلك تصير نسبة شارب والعائد ودرجة الأطروحة على مقياس واحد، فتأخذ الأوزان معناها الفعلي. نقاط كل جزء تساوي وزنه مضروباً في رتبته المئينية، مقرَّبةً إلى منزلة عشرية واحدة. وتُحتسب النتيجة الإجمالية بجمع نقاط الأجزاء الثلاثة ثم طرح نقاط الخصم عند مخالفة القواعد.",
+      "add_rubric": "تُستثنى الأطروحة من ذلك: يُعتمد متوسط الحكّام من 100 كما ورد، دون ترتيب.",
+      "formula": "النتيجة = {ra}% × رتبة الأداء المعدّل بالمخاطر + {tr}% × رتبة العائد + {th}% × رتبة الأطروحة − الخصم",
+      "tie": "عند التعادل في النقاط يتقدّم الفريق صاحب التراجع الأقل. وإذا تعادل فريقان في الأمرين معاً تقاسما الترتيب.",
+      "terms_title": "المصطلحات",
+      "term": {
+        "return": "العائد",
+        "return_def": "التغيّر في قيمة المحفظة كنسبة مئوية.",
+        "volatility": "التذبذب",
+        "volatility_def": "مقدار تأرجح العوائد الأسبوعية حول متوسطها. كلما ارتفع ازداد الطريق تقلباً.",
+        "sharpe": "نسبة شارب",
+        "sharpe_def": "العائد فوق المعدل الآمن مقابل كل وحدة تذبذب. الأعلى أفضل.",
+        "drawdown": "أقصى تراجع",
+        "drawdown_def": "أعمق هبوط من قمة إلى قاع لاحق.",
+        "percentile": "الرتبة المئينية",
+        "percentile_def": "موقع الفريق بين الفرق على مقياس من 0 إلى 100."
+      },
+      "caution_title": "تنبيه بشأن العيّنات الصغيرة",
+      "caution_body": {
+        "one": "نسبة شارب المحسوبة من عائد أسبوعي واحد شديدة التأثر بالمصادفة. في مدة قصيرة كهذه تبقى مؤشراً تقريبياً لا قياساً دقيقاً، وقد يغيّرها أسبوع واحد محظوظ أو سيئ تغييراً كبيراً. وهذا أحد أسباب كونها جزءاً من النتيجة لا النتيجة كلها.",
+        "two": "نسبة شارب المحسوبة من عائدين أسبوعيين شديدة التأثر بالمصادفة. في مدة قصيرة كهذه تبقى مؤشراً تقريبياً لا قياساً دقيقاً، وقد يغيّرها أسبوع واحد محظوظ أو سيئ تغييراً كبيراً. وهذا أحد أسباب كونها جزءاً من النتيجة لا النتيجة كلها.",
+        "few": "نسبة شارب المحسوبة من {count} عوائد أسبوعية فقط شديدة التأثر بالمصادفة. في مدة قصيرة كهذه تبقى مؤشراً تقريبياً لا قياساً دقيقاً، وقد يغيّرها أسبوع واحد محظوظ أو سيئ تغييراً كبيراً. وهذا أحد أسباب كونها جزءاً من النتيجة لا النتيجة كلها.",
+        "many": "نسبة شارب المحسوبة من {count} عائداً أسبوعياً فقط شديدة التأثر بالمصادفة. في مدة قصيرة كهذه تبقى مؤشراً تقريبياً لا قياساً دقيقاً، وقد يغيّرها أسبوع واحد محظوظ أو سيئ تغييراً كبيراً. وهذا أحد أسباب كونها جزءاً من النتيجة لا النتيجة كلها.",
+        "other": "نسبة شارب المحسوبة من {count} عائد أسبوعي فقط شديدة التأثر بالمصادفة. في مدة قصيرة كهذه تبقى مؤشراً تقريبياً لا قياساً دقيقاً، وقد يغيّرها أسبوع واحد محظوظ أو سيئ تغييراً كبيراً. وهذا أحد أسباب كونها جزءاً من النتيجة لا النتيجة كلها."
+      }
+    },
+    "example": {
+      "title": "مثال تطبيقي",
+      "sample": "من البيانات التجريبية",
+      "chart": "رسم خطي لقيمة محفظتَي الفريقين أسبوعاً بأسبوع. الجدول بعد الرسم يضم القيم نفسها.",
+      "weekly": "القيم الأسبوعية للفريقين",
+      "more": "حقّق فريق {b} ربحاً أكبر من فريق {a}: {b_ret} مقابل {a_ret}. لكنّ طريقه كان أشدّ تقلباً، إذ هبطت محفظته {b_dd} عن قمتها في إحدى المراحل، مقابل {a_dd} لفريق {a}. ومقابل كل وحدة مخاطرة كان أداء {a} أفضل: نسبة شارب {a_sharpe} مقابل {b_sharpe}.",
+      "plain": "سلك فريقا {a} و{b} طريقين مختلفين في الأسابيع نفسها. يبيّن الجدول ملامح كل طريق.",
+      "rank": "في الترتيب العام: فريق {a} في المرتبة {a_rank} وفريق {b} في المرتبة {b_rank} من أصل {teams}.",
+      "caption": "مقارنة بين الفريقين",
+      "measure": "المقياس",
+      "row": {
+        "return": "العائد الكلي",
+        "volatility": "التذبذب (سنوياً)",
+        "sharpe": "نسبة شارب",
+        "drawdown": "أقصى تراجع",
+        "worst": "أسوأ أسبوع",
+        "place": "المرتبة في الأداء المعدّل بالمخاطر",
+        "points": "نقاط الأداء المعدّل بالمخاطر",
+        "rank": "الترتيب العام"
+      },
+      "of": "{n} من {teams}"
+    },
+    "rules": {
+      "title": "القواعد المقترحة",
+      "title_live": "القواعد",
+      "intro": "تُراجَع هذه الحدود أسبوعياً من سجلّ الأسهم الذي يدوّنه كل فريق. كل مخالفة تكلّف نقاطاً.",
+      "auto_title": "حدود تُراجَع كل أسبوع",
+      "col_rule": "القاعدة",
+      "col_cost": "الخصم",
+      "criteria_title": "ما يقيّمه الحكّام",
+      "position": "لا يتجاوز وزن السهم الواحد {cap}% من المحفظة. يُسمح بانحراف حتى {drift} نقطة مئوية فوق الحد بسبب حركة الأسعار.",
+      "position_strict": "لا يتجاوز وزن السهم الواحد {cap}% من المحفظة.",
+      "holdings": "الحد الأدنى لعدد الأسهم المختلفة في المحفظة: {minimum}.",
+      "cash": {
+        "=0": "لا يتجاوز النقد {limit}% من المحفظة في أي أسبوع.",
+        "one": "لا يبقى النقد فوق {limit}% من المحفظة أكثر من أسبوع واحد.",
+        "two": "لا يبقى النقد فوق {limit}% من المحفظة أكثر من أسبوعين متتاليين.",
+        "few": "لا يبقى النقد فوق {limit}% من المحفظة أكثر من {count} أسابيع متتالية.",
+        "many": "لا يبقى النقد فوق {limit}% من المحفظة أكثر من {count} أسبوعاً متتالياً.",
+        "other": "لا يبقى النقد فوق {limit}% من المحفظة أكثر من {count} أسبوع متتالٍ."
+      },
+      "checkin": "تُسجَّل قيمة المحفظة كل أسبوع. عند فوات أسبوع تُعتمد قيمة الأسبوع السابق.",
+      "grace": {
+        "=0": "تُطبَّق الحدود منذ الأسبوع الأول.",
+        "one": "لا تُراجَع الحدود في الأسبوع الأول ريثما تُبنى المحافظ.",
+        "two": "لا تُراجَع الحدود في الأسبوعين الأولين ريثما تُبنى المحافظ.",
+        "few": "لا تُراجَع الحدود في الأسابيع {count} الأولى ريثما تُبنى المحافظ.",
+        "many": "لا تُراجَع الحدود في الأسابيع {count} الأولى ريثما تُبنى المحافظ.",
+        "other": "لا تُراجَع الحدود في الأسابيع {count} الأولى ريثما تُبنى المحافظ."
+      },
+      "penalty": {
+        "=0": "بلا خصم.",
+        "one": "خصم نقطة واحدة عن كل أسبوع مخالفة.",
+        "two": "خصم نقطتين عن كل أسبوع مخالفة.",
+        "few": "خصم {count} نقاط عن كل أسبوع مخالفة.",
+        "many": "خصم {count} نقطة عن كل أسبوع مخالفة.",
+        "other": "خصم {count} نقطة عن كل أسبوع مخالفة."
+      },
+      "penalty_missing": {
+        "=0": "بلا خصم.",
+        "one": "خصم نقطة واحدة عن كل أسبوع فائت.",
+        "two": "خصم نقطتين عن كل أسبوع فائت.",
+        "few": "خصم {count} نقاط عن كل أسبوع فائت.",
+        "many": "خصم {count} نقطة عن كل أسبوع فائت.",
+        "other": "خصم {count} نقطة عن كل أسبوع فائت."
+      },
+      "cap": "لا يخسر الفريق أكثر من {cap} نقطة في المجموع.",
+      "thesis": "يقيّم الحكّام الأطروحة المكتوبة من {min} إلى {max} في كل فقرة، ثم يُحتسب متوسط الدرجات.",
+      "house_title": "قواعد يتولّى المنظّمون تطبيقها",
+      "house_note": "لا يمكن التحقق منها من القراءات الأسبوعية."
+    },
+    "footer": {
+      "built": "من إعداد",
+      "source": "الشيفرة المصدرية وقواعد الاحتساب",
+      "data": "جدول الترتيب بصيغة JSON",
+      "proposal": "ما زالت هذه المسابقة مقترحاً ولم تُنظَّم بعد.",
+      "generated": "يُولَّد جدول الترتيب من جداول المنظّمين عبر برنامج احتساب مفتوح المصدر."
+    }
+  }
+}

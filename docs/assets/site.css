@@ -1,0 +1,1703 @@
+/* Iraq Investment Challenge: page styles.
+
+   The colours come from the glazed brick of the Ishtar Gate: lapis blue, gold
+   and turquoise. Layout uses logical properties only, so the page mirrors when
+   the language switches to Arabic. Numbers and charts are the exception: they
+   stay left to right in both languages. */
+
+/* --- Fonts: Readex Pro for text in both scripts, IBM Plex Sans for figures ------ */
+
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/readex-pro-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/readex-pro-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/readex-pro-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/readex-pro-arabic-400-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/readex-pro-arabic-500-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/readex-pro-arabic-700-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+/* Readex Pro's digits have different widths, so columns of numbers would not line
+   up. This face supplies only the digits and the marks around them; every other
+   character falls through to Readex Pro. */
+@font-face {
+  font-family: "IIC Figures";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0024-0025, U+002B-002E, U+0030-0039, U+00D7, U+2013, U+2212;
+}
+@font-face {
+  font-family: "IIC Figures";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0024-0025, U+002B-002E, U+0030-0039, U+00D7, U+2013, U+2212;
+}
+
+/* --- Tokens --------------------------------------------------------------------- */
+
+:root {
+  --lapis: #1b2f8f;
+  --lapis-deep: #14236d;
+  --blue: #2748c8;
+  --turquoise: #12a39a;
+  --gold: #f5b921;
+  --gold-data: #e2a400;
+  --orange: #e8590c;
+  --ink: #131b3f;
+  --ink-2: #4a5272;
+  --paper: #ffffff;
+  --tint: #f1f4fb;
+  --tint-2: #e1e7f6;
+  --line: #d5dbee;
+  --line-strong: #8a93b8;
+  --gain: #0b6e42;
+  --loss: #b3241b;
+  --loss-wash: #fbeceb;
+  --median: #8a90a6;
+
+  --text: "Readex Pro", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  --figures: "IIC Figures", "Readex Pro", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.875rem;
+  --t-base: 1rem;
+  --t-md: 1.125rem;
+  --t-lg: 1.375rem;
+  --t-xl: 1.875rem;
+  --t-hero: clamp(2.25rem, 1.35rem + 3.6vw, 3.75rem);
+
+  --wrap: 80rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --focus: var(--blue);
+}
+
+/* --- Base ------------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--text);
+  font-size: var(--t-base);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Arabic letters join and carry marks above and below the line: no tracking, more leading. */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+html[lang="ar"] body {
+  line-height: 1.8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The page is shown once the right language is in place. The animation is a
+   two-second safety net in case the script never runs. */
+@keyframes iic-reveal {
+  to {
+    visibility: visible;
+  }
+}
+html.daad-cloak:not([data-daad-ready]) body {
+  visibility: hidden;
+  animation: iic-reveal 0s linear 2s forwards;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+a {
+  color: var(--blue);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wrap {
+  display: block;
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Numbers: Western digits, left to right in both languages, in the figures face. */
+.num {
+  font-family: var(--figures);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+td.num,
+th.num,
+.num-head {
+  text-align: right;
+}
+
+.muted {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.skip {
+  position: absolute;
+  inset-block-start: -5rem;
+  inset-inline-start: 1rem;
+  z-index: 60;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+  color: var(--lapis);
+  font-weight: 500;
+  border-radius: 4px;
+}
+.skip:focus {
+  inset-block-start: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* The three parts of the score keep one colour each wherever they appear. */
+.seg-risk_adjusted {
+  background: var(--blue);
+}
+.seg-total_return {
+  background: var(--turquoise);
+}
+.seg-thesis {
+  background: var(--gold-data);
+}
+.swatch {
+  flex: none;
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+/* --- Sample-data notice ------------------------------------------------------------ */
+
+.notice {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  padding-block: 0.5rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+.notice strong {
+  font-weight: 700;
+}
+
+/* --- Masthead and hero --------------------------------------------------------------- */
+
+.top {
+  --focus: var(--gold);
+  background: var(--lapis);
+  color: #fff;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 1.1rem;
+}
+.mark {
+  flex: none;
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+.mark svg {
+  display: block;
+}
+.mark rect {
+  fill: var(--gold);
+}
+.mark path {
+  fill: none;
+  stroke: var(--lapis);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+.nav a {
+  padding-block: 0.25rem;
+  color: #fff;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  border-block-end: 2px solid transparent;
+}
+.nav a:hover {
+  border-block-end-color: var(--gold);
+}
+
+.lang {
+  display: inline-flex;
+  margin-inline-start: auto;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-radius: 4px;
+}
+.lang button {
+  padding: 0.3rem 0.85rem;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  color: #fff;
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.lang button:hover {
+  background: rgb(255 255 255 / 0.14);
+}
+.lang button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--lapis);
+  font-weight: 500;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(2.25rem, 4.5vw, 3.5rem);
+}
+.hero h1 {
+  font-size: var(--t-hero);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+html[lang="ar"] .hero h1 {
+  line-height: 1.3;
+}
+.lede {
+  max-width: 37rem;
+  margin-block-start: 1.1rem;
+  font-size: var(--t-md);
+  color: rgb(255 255 255 / 0.94);
+}
+.draft {
+  max-width: 37rem;
+  margin-block-start: 1.25rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 3px solid var(--gold);
+  font-size: var(--t-sm);
+}
+
+.facts {
+  border-block-start: 1px solid rgb(255 255 255 / 0.3);
+  font-size: var(--t-sm);
+}
+.fact {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 2fr) 5fr;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-block-end: 1px solid rgb(255 255 255 / 0.3);
+}
+.fact dt {
+  color: rgb(255 255 255 / 0.78);
+}
+.fact dd {
+  font-weight: 500;
+}
+
+/* --- Sections -------------------------------------------------------------------------- */
+
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
+}
+.section h2 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--lapis);
+}
+html[lang="ar"] .section h2 {
+  line-height: 1.4;
+}
+.section h3 {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  line-height: 1.25;
+}
+html[lang="ar"] .section h3 {
+  line-height: 1.5;
+}
+
+.prose {
+  max-width: 46rem;
+}
+.intro {
+  margin-block-start: 0.9rem;
+  font-size: var(--t-md);
+}
+.note {
+  margin-block-start: 1rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+/* --- Standings: header, controls, legend -------------------------------------------------- */
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin-block-start: 0.4rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+/* One brick per week of the challenge; the filled ones are done. */
+.weeks {
+  display: inline-flex;
+  gap: 2px;
+}
+.weeks i {
+  width: 0.5rem;
+  height: 0.875rem;
+  background: var(--tint-2);
+  border-radius: 1px;
+}
+.weeks i.on {
+  background: var(--lapis);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.control select {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.control-sort {
+  display: none;
+}
+
+.provisional {
+  margin-block-start: 1.25rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--tint);
+  border-inline-start: 3px solid var(--gold);
+  font-size: var(--t-sm);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.75rem;
+  margin-block: 1.5rem 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.legend-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+}
+.legend-parts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* --- Standings: the table -------------------------------------------------------------------- */
+
+.board-wrap {
+  overflow-x: auto;
+}
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.board thead th {
+  padding: 0.55rem 0.7rem;
+  border-block-end: 2px solid var(--lapis);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: start;
+  vertical-align: bottom;
+}
+.board thead th.num-head {
+  text-align: right;
+}
+.board thead th[aria-sort] {
+  color: var(--lapis);
+  font-weight: 500;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0;
+  background: none;
+  border: 0;
+  font-weight: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.sort:hover {
+  color: var(--lapis);
+}
+/* Two small triangles; the one in use darkens. */
+.sort-mark {
+  flex: none;
+  display: inline-grid;
+  gap: 2px;
+}
+.sort-mark::before,
+.sort-mark::after {
+  content: "";
+  border-inline: 4px solid transparent;
+}
+.sort-mark::before {
+  border-block-end: 5px solid var(--line-strong);
+}
+.sort-mark::after {
+  border-block-start: 5px solid var(--line-strong);
+}
+th[aria-sort="ascending"] .sort-mark::before {
+  border-block-end-color: var(--lapis);
+}
+th[aria-sort="ascending"] .sort-mark::after,
+th[aria-sort="descending"] .sort-mark::before {
+  opacity: 0.35;
+}
+th[aria-sort="descending"] .sort-mark::after {
+  border-block-start-color: var(--lapis);
+}
+
+.board tbody td,
+.board tbody th {
+  padding: 0.65rem 0.7rem;
+  border-block-end: 1px solid var(--line);
+  vertical-align: middle;
+}
+.board tbody th {
+  font-weight: 400;
+  text-align: start;
+}
+.team {
+  cursor: pointer;
+}
+.team:hover,
+.team.open {
+  background: var(--tint);
+}
+.team > :first-child {
+  border-inline-start: 3px solid transparent;
+}
+.team.open > :first-child {
+  border-inline-start-color: var(--lapis);
+}
+
+.c-rank {
+  width: 3.25rem;
+  color: var(--lapis);
+  font-weight: 600;
+}
+
+.team-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+}
+/* A small chevron: points along the reading direction, turns down when the panel is open. */
+.team-toggle::before {
+  content: "";
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-block-end: 2px solid var(--blue);
+  border-inline-end: 2px solid var(--blue);
+  transform: translateY(-0.1rem) rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+[dir="rtl"] .team-toggle::before {
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+.team-toggle[aria-expanded="true"]::before,
+[dir="rtl"] .team-toggle[aria-expanded="true"]::before {
+  transform: translateY(-0.2rem) rotate(45deg);
+}
+[dir="rtl"] .team-toggle[aria-expanded="true"]::before {
+  transform: translateY(-0.2rem) rotate(-45deg) scaleX(-1);
+}
+.team-toggle:hover {
+  color: var(--blue);
+}
+
+/* Shown inside the team cell only when their own columns are folded away. */
+.team-school,
+.team-spark,
+.team-flags {
+  display: none;
+}
+.team-school {
+  margin-inline-start: 1.05rem;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.team-spark {
+  margin-block-start: 0.3rem;
+  margin-inline-start: 1.05rem;
+}
+.team-flags {
+  margin-block-start: 0.3rem;
+  margin-inline-start: 0.9rem;
+}
+
+.c-school {
+  color: var(--ink-2);
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.score-value {
+  min-width: 2.5rem;
+  font-size: var(--t-base);
+  font-weight: 600;
+  text-align: right;
+}
+/* Points earned from each part, on a track that runs from 0 to 100. */
+.bar {
+  flex: none;
+  display: flex;
+  width: 7.5rem;
+  height: 0.5rem;
+  background: var(--tint-2);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.bar .seg {
+  flex: none;
+  height: 100%;
+}
+.bar .seg + .seg {
+  border-inline-start: 2px solid var(--paper);
+}
+.penalty {
+  color: var(--loss);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+.gain {
+  color: var(--gain);
+}
+.loss {
+  color: var(--loss);
+}
+
+.trend,
+.team-spark {
+  direction: ltr;
+}
+.trend {
+  display: block;
+  width: 7.5rem;
+}
+.spark {
+  display: block;
+  overflow: visible;
+}
+.spark-small {
+  width: 5.5rem;
+  height: auto;
+}
+.spark-base {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.spark-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spark-dot {
+  fill: var(--blue);
+  stroke: var(--paper);
+  stroke-width: 1.5;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.1rem 0.15rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 3px;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.chip-cost {
+  background: var(--loss-wash);
+  color: var(--loss);
+}
+.chip-note {
+  background: var(--tint-2);
+  color: var(--ink-2);
+}
+.chip-n {
+  font-weight: 600;
+}
+
+.empty {
+  padding: 1.5rem 0.75rem;
+  border-block-end: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.board-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-block-start: 0.85rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+/* --- Standings: the "why this rank" panel ------------------------------------------------------ */
+
+.board tbody .detail > td {
+  padding: 0;
+  background: var(--tint);
+  border-block-end: 1px solid var(--line-strong);
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "head head" "why side";
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 1.5rem 1.25rem 2rem;
+  border-inline-start: 3px solid var(--lapis);
+  cursor: auto;
+}
+.panel-head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.panel-head h3 {
+  font-size: var(--t-lg);
+}
+.panel-school {
+  margin-inline-start: 0.35rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+  font-weight: 400;
+}
+.panel-members {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.panel-close {
+  margin-inline-start: auto;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+.panel-close:hover {
+  border-color: var(--lapis);
+  color: var(--lapis);
+}
+.panel-why {
+  grid-area: why;
+}
+.panel-side {
+  grid-area: side;
+  min-width: 0;
+}
+.panel h4 {
+  font-size: var(--t-base);
+  font-weight: 700;
+  color: var(--lapis);
+}
+.panel-side h4 {
+  margin-block: 1.75rem 0.5rem;
+}
+.panel-side h4:first-child {
+  margin-block-start: 0;
+}
+.panel-rank {
+  margin-block-start: 0.4rem;
+  font-weight: 500;
+}
+.panel-gap {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.parts {
+  display: grid;
+  gap: 1.1rem;
+  margin-block-start: 1.25rem;
+}
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.55rem;
+}
+.part-head .swatch {
+  align-self: center;
+}
+.part .part-head h4 {
+  color: var(--ink);
+  font-weight: 500;
+}
+.part-points {
+  margin-inline-start: auto;
+  font-family: var(--figures);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.part-pending .part-points {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.meter {
+  height: 0.5rem;
+  margin-block-start: 0.4rem;
+  background: var(--paper);
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+}
+.part-detail {
+  margin-block-start: 0.35rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.sum {
+  margin-block-start: 1.4rem;
+  border-block-start: 1px solid var(--line-strong);
+}
+.sum > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4rem;
+  border-block-end: 1px solid var(--line);
+}
+.sum .sum-total {
+  border-block-end: 2px solid var(--lapis);
+  font-weight: 700;
+}
+.sum-total .num {
+  font-weight: 600;
+}
+
+.panel-flags {
+  margin-block-start: 1.4rem;
+}
+.panel-flags ul {
+  margin-block: 0.4rem 0.5rem;
+  padding-inline-start: 1.1rem;
+  font-size: var(--t-sm);
+}
+.panel-flags li + li {
+  margin-block-start: 0.3rem;
+}
+.cost {
+  color: var(--loss);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.stats,
+.criteria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0 1.5rem;
+  font-size: var(--t-sm);
+}
+.stats {
+  margin-block-start: 0.75rem;
+}
+.stats > div,
+.criteria > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.35rem;
+  border-block-end: 1px solid var(--line);
+}
+.stats dt,
+.criteria dt {
+  color: var(--ink-2);
+}
+.stats dd {
+  text-align: end;
+}
+.thesis-summary {
+  font-size: var(--t-sm);
+}
+.criteria {
+  margin-block: 0.5rem;
+}
+
+.weekly {
+  margin-block-start: 0.75rem;
+}
+.weekly summary {
+  width: fit-content;
+  padding-block: 0.3rem;
+  color: var(--blue);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+.weekly-table {
+  width: 100%;
+  margin-block-start: 0.4rem;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+.board .weekly-table th,
+.board .weekly-table td,
+.weekly-table th,
+.weekly-table td {
+  padding: 0.3rem 0.5rem;
+  border-block-end: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+}
+.board .weekly-table .num,
+.board .weekly-table .num-head,
+.weekly-table .num,
+.weekly-table .num-head {
+  text-align: right;
+}
+.weekly-table thead th {
+  color: var(--ink-2);
+}
+.carried {
+  color: var(--ink-2);
+  font-family: var(--text);
+  font-size: var(--t-xs);
+}
+
+/* --- Charts ----------------------------------------------------------------------------------- */
+
+/* Time runs left to right in both languages, as it does on every price chart. */
+.chart {
+  --chart-surface: var(--tint);
+  direction: ltr;
+  margin-block-start: 0.5rem;
+}
+.chart-plot {
+  position: relative;
+  height: 12.5rem;
+  margin-left: 3.9rem;
+  margin-right: 0.75rem;
+}
+.chart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.chart-svg line,
+.chart-svg polyline {
+  vector-effect: non-scaling-stroke;
+}
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.grid-start {
+  stroke: var(--line-strong);
+}
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.line.s-a {
+  stroke: var(--blue);
+}
+.line.s-b {
+  stroke: var(--orange);
+}
+.line.s-median {
+  stroke: var(--median);
+}
+.chart-dot {
+  position: absolute;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--chart-surface);
+  transform: translate(-50%, -50%);
+}
+.chart-dot.s-a,
+.key.s-a {
+  background: var(--blue);
+}
+.chart-dot.s-b,
+.key.s-b {
+  background: var(--orange);
+}
+.chart-dot.s-median,
+.key.s-median {
+  background: var(--median);
+}
+.chart-y {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.55rem;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.chart-end {
+  display: none;
+  position: absolute;
+  left: 100%;
+  margin-left: 0.7rem;
+  font-size: var(--t-xs);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.chart-axis {
+  position: relative;
+  height: 2.75rem;
+  margin-left: 3.9rem;
+  margin-right: 0.75rem;
+  color: var(--ink-2);
+  font-size: var(--t-xs);
+}
+.chart-x {
+  position: absolute;
+  top: 0.45rem;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+.chart-axis-title {
+  position: absolute;
+  top: 1.6rem;
+  left: 50%;
+  line-height: 1.2;
+  transform: translateX(-50%);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-sm);
+}
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.key {
+  flex: none;
+  display: inline-block;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* Added by the script: a hairline at the nearest week and the values there. */
+.chart-cross {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: var(--ink-2);
+  pointer-events: none;
+}
+.chart-tip {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 0.25rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--ink);
+  border-radius: 4px;
+  color: #fff;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chart-tip-title {
+  display: block;
+  color: rgb(255 255 255 / 0.8);
+}
+.chart-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.chart-tip-row strong {
+  font-family: var(--figures);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.chart-tip .key {
+  width: 0.8rem;
+}
+.chart-tip .key.s-median {
+  background: #c5c9d8;
+}
+.chart-tip .key.s-a {
+  background: #8ea4f5;
+}
+.chart-tip .key.s-b {
+  background: #ff9a5c;
+}
+
+/* --- How scoring works --------------------------------------------------------------------------- */
+
+.scoring {
+  background: var(--tint);
+}
+
+.weights {
+  margin-block-start: 2.5rem;
+}
+.weights-bar {
+  display: none;
+  gap: 2px;
+  height: 0.75rem;
+}
+.weights-bar i {
+  flex: var(--w) 1 0;
+  border-radius: 2px;
+}
+/* Each column is as wide as its share of the score. */
+.weights-cols {
+  display: flex;
+  gap: 2px;
+}
+.weight {
+  flex: var(--w) 1 0;
+  min-width: 0;
+  padding-block-start: 1.1rem;
+  padding-inline-end: clamp(1rem, 2.5vw, 2.25rem);
+  border-block-start: 0.75rem solid var(--line-strong);
+}
+.weight:nth-child(1) {
+  border-block-start-color: var(--blue);
+}
+.weight:nth-child(2) {
+  border-block-start-color: var(--turquoise);
+}
+.weight:nth-child(3) {
+  border-block-start-color: var(--gold-data);
+}
+.weight-share {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.weight-share .num {
+  margin-inline-end: 0.25rem;
+  color: var(--ink);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: normal;
+}
+.weight h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.5rem 0.4rem;
+  font-size: var(--t-md);
+}
+.weight h3 .swatch {
+  display: none;
+}
+.weight p + p {
+  margin-block-start: 0.5rem;
+}
+.weight > p:not(.weight-share):not(.muted) {
+  font-size: 0.9375rem;
+}
+
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  margin-block-start: 3.25rem;
+}
+.how h3 {
+  margin-block-end: 0.6rem;
+}
+.how-main p + p {
+  margin-block-start: 0.9rem;
+}
+.how-main .formula {
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  border-inline-start: 3px solid var(--lapis);
+  font-weight: 500;
+}
+.terms > div {
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--line);
+}
+.terms > div:first-child {
+  border-block-start: 1px solid var(--line);
+}
+.terms dt {
+  font-weight: 500;
+}
+.terms dd {
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+
+.example {
+  margin-block-start: 3.5rem;
+  padding-block-start: 2.75rem;
+  border-block-start: 1px solid var(--line-strong);
+}
+.example-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+.example-text {
+  max-width: 46rem;
+  margin-block-start: 0.75rem;
+}
+.example-text p + p {
+  margin-block-start: 0.6rem;
+}
+.example-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-block-start: 1.75rem;
+}
+.example-chart {
+  min-width: 0;
+  padding: 1.25rem 1.25rem 0.9rem;
+  background: var(--paper);
+  border-radius: 4px;
+}
+.example-chart .chart {
+  --chart-surface: var(--paper);
+}
+.example-chart figcaption {
+  margin-block-end: 0.5rem;
+  font-weight: 500;
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.compare caption {
+  padding-block-end: 0.6rem;
+  font-weight: 500;
+  text-align: start;
+}
+.compare th,
+.compare td {
+  padding: 0.5rem 0.6rem;
+  border-block-end: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: baseline;
+}
+.compare td,
+.compare thead th + th {
+  text-align: end;
+}
+.compare thead th {
+  border-block-end: 2px solid var(--lapis);
+  font-weight: 500;
+  vertical-align: bottom;
+}
+.compare thead .key {
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+}
+.compare tbody th {
+  color: var(--ink-2);
+}
+
+.caution {
+  max-width: 46rem;
+  margin-block-start: 3rem;
+  padding: 1.1rem 1.4rem 1.25rem;
+  background: var(--paper);
+  border-inline-start: 4px solid var(--gold);
+}
+.caution h3 {
+  margin-block-end: 0.35rem;
+  font-size: var(--t-md);
+}
+
+/* --- Rules ------------------------------------------------------------------------------------------- */
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  margin-block-start: 2rem;
+}
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.rules-table caption {
+  padding-block-end: 0.6rem;
+  font-size: var(--t-lg);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: start;
+}
+.rules-table th,
+.rules-table td {
+  padding-block: 0.8rem;
+  padding-inline: 0 1.25rem;
+  border-block-end: 1px solid var(--line);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: top;
+}
+.rules-table thead th {
+  padding-block: 0.45rem;
+  border-block-end: 2px solid var(--lapis);
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.rules-table td {
+  width: 38%;
+  padding-inline-end: 0;
+  color: var(--loss);
+}
+.rule-notes {
+  margin-block-start: 1rem;
+  padding-inline-start: 1.1rem;
+  color: var(--ink-2);
+  font-size: var(--t-sm);
+}
+.rule-notes li + li {
+  margin-block-start: 0.25rem;
+}
+.rules-side {
+  display: grid;
+  gap: 2.25rem;
+  align-content: start;
+}
+.rules-block h3 {
+  margin-block-end: 0.3rem;
+}
+.rule-list {
+  margin-block-start: 0.6rem;
+  padding-inline-start: 1.1rem;
+}
+.rule-list li + li {
+  margin-block-start: 0.4rem;
+}
+
+/* --- Footer ------------------------------------------------------------------------------------------- */
+
+.foot {
+  --focus: var(--gold);
+  padding-block: 2.5rem 3rem;
+  background: var(--lapis-deep);
+  color: rgb(255 255 255 / 0.88);
+  font-size: var(--t-sm);
+}
+.foot a {
+  color: #fff;
+}
+.foot-status {
+  margin-block-end: 0.35rem;
+  color: #fff;
+  font-weight: 500;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-block-start: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* --- Narrower screens ---------------------------------------------------------------------------------- */
+
+/* Below a laptop: the school and the flags move under the team name. */
+@media (max-width: 73.74em) {
+  .board [data-col="school"],
+  .board [data-col="flags"] {
+    display: none;
+  }
+  .team-school {
+    display: block;
+  }
+  .team-flags {
+    display: block;
+  }
+}
+
+/* Tablets and phones: one measure at a time, chosen with "Sort by". */
+@media (max-width: 56.24em) {
+  .hero,
+  .how,
+  .example-grid,
+  .rules-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "why" "side";
+  }
+  .control-sort {
+    display: flex;
+  }
+  .board [data-col="return"],
+  .board [data-col="sharpe"],
+  .board [data-col="drawdown"],
+  .board [data-col="thesis"],
+  .board [data-col="trend"] {
+    display: none;
+  }
+  .board[data-metric="return"] [data-col="return"],
+  .board[data-metric="sharpe"] [data-col="sharpe"],
+  .board[data-metric="drawdown"] [data-col="drawdown"],
+  .board[data-metric="thesis"] [data-col="thesis"] {
+    display: table-cell;
+  }
+  .team-spark {
+    display: block;
+  }
+  .board tbody td,
+  .board tbody th {
+    vertical-align: top;
+  }
+  .board tbody .c-rank,
+  .board tbody [data-col="score"],
+  .board tbody td.num {
+    padding-block-start: 0.8rem;
+  }
+  .weights-bar {
+    display: flex;
+  }
+  .weights-cols {
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-block-start: 1.5rem;
+  }
+  .weight,
+  .weight:nth-child(n) {
+    padding: 0;
+    border: 0;
+  }
+  .weight h3 .swatch {
+    display: inline-block;
+  }
+}
+
+@media (min-width: 56.25em) {
+  .chart-direct .chart-plot,
+  .chart-direct + .chart-axis,
+  .chart-direct .chart-axis {
+    margin-right: 8.5rem;
+  }
+  .chart-direct .chart-end {
+    display: block;
+  }
+}
+
+/* Phones: the score bar tucks under the score. */
+@media (max-width: 37.49em) {
+  .board {
+    font-size: var(--t-sm);
+  }
+  .board thead th,
+  .board tbody td,
+  .board tbody th {
+    padding-inline: 0.4rem;
+  }
+  .board .team > :first-child,
+  .board thead th:first-child {
+    padding-inline-start: 0.15rem;
+  }
+  .c-rank {
+    width: 1.9rem;
+  }
+  .score {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.3rem;
+    width: 3.4rem;
+    margin-inline-start: auto;
+  }
+  .score-value {
+    font-size: var(--t-sm);
+  }
+  .bar {
+    width: 100%;
+    height: 0.375rem;
+  }
+  .penalty {
+    text-align: right;
+  }
+  .panel {
+    padding: 1.25rem 0.75rem 1.5rem;
+  }
+  .chart-plot {
+    height: 11rem;
+  }
+  .fact {
+    grid-template-columns: minmax(5.5rem, 2fr) 4fr;
+  }
+  .rules-table td {
+    width: 42%;
+  }
+  .example-chart {
+    padding: 1rem 0.5rem 0.75rem;
+  }
+  .masthead {
+    flex-wrap: wrap;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    gap: 0.25rem 1.25rem;
+  }
+}
+
+/* --- Motion, contrast modes, print ----------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .bar,
+  .meter,
+  .weeks,
+  .swatch,
+  .key,
+  .weights-bar,
+  .weight,
+  .chart,
+  .spark,
+  .tag,
+  .notice {
+    forced-color-adjust: none;
+  }
+}
+
+@media print {
+  .notice {
+    position: static;
+  }
+  .lang,
+  .nav,
+  .controls,
+  .panel-close,
+  .board-foot,
+  .skip {
+    display: none !important;
+  }
+  .section {
+    padding-block: 1.5rem;
+  }
+  .team,
+  .panel,
+  .example,
+  .caution {
+    break-inside: avoid;
+  }
+}
